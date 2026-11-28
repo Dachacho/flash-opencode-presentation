@@ -8,12 +8,42 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js'
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js'
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js'
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js'
 import { gsap } from 'gsap'
 
-const LIME = 0xd9ff43
-const MOSS = 0x7d8c2a
-const EMBER = 0xff5c35
-const BONE = 0xf2f0e6
+const BLUE = 0x4d6bfe
+const NAVY = 0x26357f
+const ICE = 0x9db4ff
+const WHITE = 0xf5f7ff
+
+const ChromaShader = {
+  uniforms: {
+    tDiffuse: { value: null },
+    uAmount: { value: 0.0018 },
+  },
+  vertexShader: /* glsl */ `
+    varying vec2 vUv;
+    void main() {
+      vUv = uv;
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    }
+  `,
+  fragmentShader: /* glsl */ `
+    uniform sampler2D tDiffuse;
+    uniform float uAmount;
+    varying vec2 vUv;
+    void main() {
+      vec2 d = vUv - 0.5;
+      float r = length(d);
+      vec2 off = d * uAmount * (0.35 + r * 1.6);
+      vec3 col;
+      col.r = texture2D(tDiffuse, vUv + off).r;
+      col.g = texture2D(tDiffuse, vUv).g;
+      col.b = texture2D(tDiffuse, vUv - off).b;
+      gl_FragColor = vec4(col, 1.0);
+    }
+  `,
+}
 
 /* ─────────────────────────── helpers ────────────────────────────────── */
 
@@ -71,7 +101,7 @@ function makePoints(count, radiusMin, radiusMax, color, size, rng, flatten = 0.7
     pos[i * 3] = r * Math.sin(phi) * Math.cos(theta)
     pos[i * 3 + 1] = r * Math.cos(phi) * flatten
     pos[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta)
-    c.setHSL(0.15 + rng() * 0.08, 0.9, 0.55 + rng() * 0.3)
+    c.setHSL(0.62 + rng() * 0.05, 0.9, 0.55 + rng() * 0.3)
     col[i * 3] = c.r
     col[i * 3 + 1] = c.g
     col[i * 3 + 2] = c.b
@@ -157,9 +187,9 @@ const CORE_FRAG = /* glsl */ `
   void main() {
     float fres = pow(1.0 - clamp(dot(vNormal, vView), 0.0, 1.0), 3.0);
     float band = sin(vDisp * 26.0 + uTime * 1.1) * 0.5 + 0.5;
-    vec3 col = mix(vec3(0.012, 0.018, 0.002), uColB * 0.09, smoothstep(-0.02, 0.2, vDisp) * 0.6);
+    vec3 col = mix(vec3(0.015, 0.022, 0.075), uColB * 0.09, smoothstep(-0.02, 0.2, vDisp) * 0.6);
     col = mix(col, uColC * 0.32, band * 0.08);
-    col = mix(col, vec3(0.55, 0.78, 0.1), fres * 0.9);
+    col = mix(col, vec3(0.3, 0.48, 1.0), fres * 0.9);
     float alpha = 0.08 + fres * 0.4;
     gl_FragColor = vec4(col * (0.6 + fres * 0.9), alpha);
   }
@@ -171,9 +201,9 @@ function coreScene() {
   const shader = new THREE.ShaderMaterial({
     uniforms: {
       uTime: { value: 0 },
-      uColA: { value: new THREE.Color(MOSS) },
-      uColB: { value: new THREE.Color(LIME) },
-      uColC: { value: new THREE.Color(EMBER) },
+      uColA: { value: new THREE.Color(NAVY) },
+      uColB: { value: new THREE.Color(BLUE) },
+      uColC: { value: new THREE.Color(ICE) },
     },
     vertexShader: CORE_VERT,
     fragmentShader: CORE_FRAG,
@@ -189,7 +219,7 @@ function coreScene() {
   const hot = new THREE.Sprite(
     new THREE.SpriteMaterial({
       map: glowTexture(),
-      color: 0xf2f0e6,
+      color: 0xf5f7ff,
       transparent: true,
       opacity: 0.26,
       blending: THREE.AdditiveBlending,
@@ -201,15 +231,15 @@ function coreScene() {
 
   const cage = new THREE.LineSegments(
     new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(2.55, 1)),
-    lineMaterial(0x9aa83e, 0.27)
+    lineMaterial(0x4d6bfe, 0.27)
   )
   group.add(cage)
 
   const rings = []
   const ringDefs = [
-    [3.0, 0.5, 0.32, LIME],
-    [2.75, 1.2, -0.4, EMBER],
-    [3.25, -0.7, 0.9, MOSS],
+    [3.0, 0.5, 0.32, BLUE],
+    [2.75, 1.2, -0.4, ICE],
+    [3.25, -0.7, 0.9, NAVY],
   ]
   ringDefs.forEach(([r, rx, ry, color], i) => {
     const ring = ringLine(r, color, 0.34)
@@ -234,8 +264,49 @@ function coreScene() {
     rings.push(bead)
   })
 
-  const shell = makePoints(1300, 3.2, 5.6, 0xf2f0e6, 0.055, rng)
+  const shell = makePoints(1300, 3.2, 5.6, 0xf5f7ff, 0.055, rng)
   group.add(shell)
+
+  // accretion disk
+  const diskGroup = new THREE.Group()
+  diskGroup.rotation.set(0.78, 0.12, -0.08)
+  const diskCount = 700
+  const dpos = new Float32Array(diskCount * 3)
+  const dcol = new Float32Array(diskCount * 3)
+  const dc = new THREE.Color()
+  for (let i = 0; i < diskCount; i++) {
+    const a = rng() * Math.PI * 2
+    const r = 2.3 + Math.pow(rng(), 0.7) * 2.5
+    dpos[i * 3] = Math.cos(a) * r
+    dpos[i * 3 + 1] = (rng() - 0.5) * 0.22
+    dpos[i * 3 + 2] = Math.sin(a) * r
+    dc.setHSL(0.62 + rng() * 0.05, 0.88, 0.6 + rng() * 0.3)
+    dcol[i * 3] = dc.r
+    dcol[i * 3 + 1] = dc.g
+    dcol[i * 3 + 2] = dc.b
+  }
+  const dgeo = new THREE.BufferGeometry()
+  dgeo.setAttribute('position', new THREE.BufferAttribute(dpos, 3))
+  dgeo.setAttribute('color', new THREE.BufferAttribute(dcol, 3))
+  const dmat = pointsMaterial(0xffffff, 0.038, 0.6)
+  dmat.vertexColors = true
+  const disk = new THREE.Points(dgeo, dmat)
+  diskGroup.add(disk)
+  group.add(diskGroup)
+
+  const aura = new THREE.Sprite(
+    new THREE.SpriteMaterial({
+      map: glowTexture(),
+      color: 0x4d6bfe,
+      transparent: true,
+      opacity: 0.2,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    })
+  )
+  aura.scale.setScalar(9)
+  aura.position.z = -1.2
+  group.add(aura)
 
   let t = 0
   return {
@@ -252,6 +323,9 @@ function coreScene() {
         r.rotation.z += dt * (i === 1 ? -0.09 : 0.06) * (i + 1) * 0.4
       })
       shell.rotation.y += dt * 0.014
+      diskGroup.rotation.z += dt * 0.035
+      diskGroup.rotation.y = 0.12 + Math.sin(t * 0.18) * 0.08
+      aura.material.opacity = 0.16 + Math.sin(t * 1.1) * 0.04
       group.position.y = Math.sin(t * 0.5) * 0.055
     },
   }
@@ -264,12 +338,12 @@ function donutScene() {
 
   const track = new THREE.Mesh(
     new THREE.TorusGeometry(2.35, 0.012, 6, 260),
-    new THREE.MeshBasicMaterial({ color: 0x3f4525, transparent: true, opacity: 0.55 })
+    new THREE.MeshBasicMaterial({ color: 0x1b2450, transparent: true, opacity: 0.55 })
   )
   group.add(track)
 
   const arcMat = new THREE.MeshBasicMaterial({
-    color: LIME,
+    color: BLUE,
     transparent: true,
     opacity: 0.95,
     blending: THREE.AdditiveBlending,
@@ -285,7 +359,7 @@ function donutScene() {
   const glowArc = new THREE.Mesh(
     new THREE.TorusGeometry(2.35, 0.12, 8, 240, Math.PI * 2 * 0.6394),
     new THREE.MeshBasicMaterial({
-      color: 0x9aa83e,
+      color: 0x4d6bfe,
       transparent: true,
       opacity: 0.12,
       blending: THREE.AdditiveBlending,
@@ -298,7 +372,7 @@ function donutScene() {
   const cap = new THREE.Sprite(
     new THREE.SpriteMaterial({
       map: glowTexture(),
-      color: LIME,
+      color: BLUE,
       transparent: true,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
@@ -332,7 +406,7 @@ function donutScene() {
     m.setPosition(Math.cos(a) * r, Math.sin(a) * r, 0)
     ticks.setMatrixAt(i, m)
     const on = i / 72 <= 0.6394
-    c.set(on ? 0xd9ff43 : 0x30341f)
+    c.set(on ? 0x4d6bfe : 0x111a3d)
     ticks.setColorAt(i, c)
   }
   group.add(ticks)
@@ -340,7 +414,7 @@ function donutScene() {
   const halo = new THREE.Sprite(
     new THREE.SpriteMaterial({
       map: glowTexture(),
-      color: 0x6f7a26,
+      color: 0x1f2b6e,
       transparent: true,
       opacity: 0.14,
       blending: THREE.AdditiveBlending,
@@ -351,7 +425,7 @@ function donutScene() {
   halo.position.z = -0.6
   group.add(halo)
 
-  const dust = makePoints(500, 3.2, 5.8, 0xf2f0e6, 0.045, rng)
+  const dust = makePoints(500, 3.2, 5.8, 0xf5f7ff, 0.045, rng)
   group.add(dust)
 
   let t = 0
@@ -398,7 +472,7 @@ function latticeScene() {
         const py = (y - (NY - 1) / 2) * 0.5
         const pz = (z - (NZ - 1) / 2) * 0.5
         bases.push([px, py, pz, rng()])
-        c.setHSL(0.16 + (x / NX) * 0.07, 0.92, 0.5 + rng() * 0.18)
+        c.setHSL(0.63 + (x / NX) * 0.04, 0.92, 0.5 + rng() * 0.18)
         colors[i * 3] = c.r
         colors[i * 3 + 1] = c.g
         colors[i * 3 + 2] = c.b
@@ -412,7 +486,7 @@ function latticeScene() {
 
   const frame = new THREE.LineSegments(
     new THREE.EdgesGeometry(new THREE.BoxGeometry(4.7, 2.6, 3.4)),
-    lineMaterial(0x7d8c2a, 0.16)
+    lineMaterial(0x26357f, 0.16)
   )
   group.add(frame)
 
@@ -423,9 +497,9 @@ function latticeScene() {
     verts.push(-2.35, -1.3, z, 2.35, -1.3, z)
   }
   planeGeo.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3))
-  group.add(new THREE.LineSegments(planeGeo, lineMaterial(0x5d682a, 0.1)))
+  group.add(new THREE.LineSegments(planeGeo, lineMaterial(0x23327a, 0.1)))
 
-  const dust = makePoints(360, 3.4, 6.2, 0xa8b45a, 0.05, rng)
+  const dust = makePoints(360, 3.4, 6.2, 0x6b8fff, 0.05, rng)
   group.add(dust)
 
   let t = 0
@@ -471,8 +545,8 @@ function warpScene() {
     pos[i * 6 + 3] = Math.cos(a) * r
     pos[i * 6 + 4] = Math.sin(a) * r * 0.72
     pos[i * 6 + 5] = z - len
-    const ember = rng() > 0.92
-    c.setHSL(ember ? 0.035 : 0.15 + rng() * 0.08, 0.88, 0.58 + rng() * 0.32)
+    const spark = rng() > 0.92
+    c.setHSL(spark ? 0.68 : 0.62 + rng() * 0.05, 0.88, 0.58 + rng() * 0.32)
     for (let k = 0; k < 3; k++) {
       col[i * 6 + k * 3] = c.r
       col[i * 6 + k * 3 + 1] = c.g
@@ -492,17 +566,17 @@ function warpScene() {
   const lines = new THREE.LineSegments(geo, mat)
   group.add(lines)
 
-  const gate = ringLine(2.1, LIME, 0.32, 128)
+  const gate = ringLine(2.1, BLUE, 0.32, 128)
   gate.position.z = -22
   group.add(gate)
-  const gate2 = ringLine(3.4, EMBER, 0.2, 128)
+  const gate2 = ringLine(3.4, ICE, 0.2, 128)
   gate2.position.z = -34
   group.add(gate2)
 
   const glow = new THREE.Sprite(
     new THREE.SpriteMaterial({
       map: glowTexture(),
-      color: 0x7d8c2a,
+      color: 0x26357f,
       transparent: true,
       opacity: 0.28,
       blending: THREE.AdditiveBlending,
@@ -569,8 +643,8 @@ function barsScene() {
     varying float vY; varying vec3 vN; varying vec3 vV;
     void main() {
       float f = pow(1.0 - clamp(dot(vN, vV), 0.0, 1.0), 1.8);
-      vec3 col = mix(vec3(0.018, 0.045, 0.003), vec3(0.5, 0.85, 0.06), clamp(vY * 0.46 + 0.16, 0.0, 1.0));
-      col = mix(col, vec3(1.0, 0.33, 0.16), f * 0.45);
+      vec3 col = mix(vec3(0.012, 0.022, 0.085), vec3(0.08, 0.2, 0.85), clamp(vY * 0.46 + 0.16, 0.0, 1.0));
+      col = mix(col, vec3(0.4, 0.58, 1.0), f * 0.45);
       gl_FragColor = vec4(col * (0.8 + f * 0.5), 0.62);
     }
   `
@@ -592,7 +666,7 @@ function barsScene() {
 
     const edge = new THREE.LineSegments(
       new THREE.EdgesGeometry(barGeo),
-      lineMaterial(i === 4 ? 0xf2f0e6 : 0x9aa83e, 0.5)
+      lineMaterial(i === 4 ? 0xf5f7ff : 0x4d6bfe, 0.5)
     )
     edge.position.copy(bar.position)
     edge.scale.y = 0.001
@@ -600,14 +674,14 @@ function barsScene() {
     group.add(edge)
   })
 
-  const base = new THREE.GridHelper(9, 18, 0x8a9a34, 0x2a2e1a)
+  const base = new THREE.GridHelper(9, 18, 0x4d6bfe, 0x0f1735)
   base.position.y = -1.56
   base.material.transparent = true
   base.material.opacity = 0.42
   base.material.depthWrite = false
   group.add(base)
 
-  const dust = makePoints(260, 3, 6, 0xa8b45a, 0.045, rng)
+  const dust = makePoints(260, 3, 6, 0x6b8fff, 0.045, rng)
   group.add(dust)
 
   let grow = 0
@@ -664,7 +738,7 @@ function graphScene() {
     positions[i * 3] = v.x
     positions[i * 3 + 1] = v.y
     positions[i * 3 + 2] = v.z
-    c.setHSL(0.15 + rng() * 0.08, 0.9, 0.62 + rng() * 0.25)
+    c.setHSL(0.62 + rng() * 0.05, 0.9, 0.62 + rng() * 0.25)
     colors[i * 3] = c.r
     colors[i * 3 + 1] = c.g
     colors[i * 3 + 2] = c.b
@@ -703,9 +777,9 @@ function graphScene() {
     ePos[i * 6 + 4] = nodes[b].y
     ePos[i * 6 + 5] = nodes[b].z
     for (let k = 0; k < 3; k++) {
-      eCol[i * 6 + k * 3] = 0.42
-      eCol[i * 6 + k * 3 + 1] = 0.6
-      eCol[i * 6 + k * 3 + 2] = 0.08
+      eCol[i * 6 + k * 3] = 0.3
+      eCol[i * 6 + k * 3 + 1] = 0.45
+      eCol[i * 6 + k * 3 + 2] = 1.0
     }
   })
   const eGeo = new THREE.BufferGeometry()
@@ -725,7 +799,7 @@ function graphScene() {
     const s = new THREE.Sprite(
       new THREE.SpriteMaterial({
         map: glowTexture(),
-        color: i === 2 ? EMBER : i % 3 === 0 ? BONE : LIME,
+        color: i === 2 ? ICE : i % 3 === 0 ? WHITE : BLUE,
         transparent: true,
         opacity: 0.95,
         blending: THREE.AdditiveBlending,
@@ -740,7 +814,7 @@ function graphScene() {
   const coreGlow = new THREE.Sprite(
     new THREE.SpriteMaterial({
       map: glowTexture(),
-      color: 0xd9ff43,
+      color: 0x4d6bfe,
       transparent: true,
       opacity: 0.2,
       blending: THREE.AdditiveBlending,
@@ -750,7 +824,7 @@ function graphScene() {
   coreGlow.scale.setScalar(0.7)
   group.add(coreGlow)
 
-  const dust = makePoints(300, 3.4, 6, 0xb9c76e, 0.045, rng)
+  const dust = makePoints(300, 3.4, 6, 0x8fa4ff, 0.045, rng)
   group.add(dust)
 
   let t = 0
@@ -789,7 +863,7 @@ function stackScene() {
     const mesh = new THREE.Mesh(
       geo,
       new THREE.MeshBasicMaterial({
-        color: 0x0c1006,
+        color: 0x0b1024,
         transparent: true,
         opacity: 0.5,
         depthWrite: false,
@@ -801,7 +875,7 @@ function stackScene() {
 
     const edge = new THREE.LineSegments(
       new THREE.EdgesGeometry(geo),
-      lineMaterial(i === 4 ? 0xf2f0e6 : i === 2 ? EMBER : 0x9aa83e, 0.6)
+      lineMaterial(i === 4 ? 0xf5f7ff : i === 2 ? ICE : 0x4d6bfe, 0.6)
     )
     edge.position.copy(mesh.position)
     edge.rotation.y = mesh.rotation.y
@@ -812,7 +886,7 @@ function stackScene() {
   const glow = new THREE.Sprite(
     new THREE.SpriteMaterial({
       map: glowTexture(),
-      color: 0x7d8c2a,
+      color: 0x26357f,
       transparent: true,
       opacity: 0.35,
       blending: THREE.AdditiveBlending,
@@ -822,7 +896,7 @@ function stackScene() {
   glow.scale.setScalar(7)
   group.add(glow)
 
-  const dust = makePoints(420, 3.2, 6, 0xb7c46a, 0.05, rng)
+  const dust = makePoints(420, 3.2, 6, 0x8fa4ff, 0.05, rng)
   group.add(dust)
 
   let t = 0
@@ -860,7 +934,7 @@ function terminalScene() {
     pos[i * 3] = x
     pos[i * 3 + 1] = y
     pos[i * 3 + 2] = z
-    c.setHSL(0.15 + rng() * 0.06, 0.9, rng() > 0.86 ? 0.85 : 0.4)
+    c.setHSL(0.63 + rng() * 0.04, 0.9, rng() > 0.86 ? 0.85 : 0.4)
     col[i * 3] = c.r
     col[i * 3 + 1] = c.g
     col[i * 3 + 2] = c.b
@@ -876,14 +950,14 @@ function terminalScene() {
 
   const frame = new THREE.LineSegments(
     new THREE.EdgesGeometry(new THREE.PlaneGeometry(9, 5.2)),
-    lineMaterial(0x8a9a34, 0.18)
+    lineMaterial(0x4d6bfe, 0.18)
   )
   frame.position.z = -1.9
   group.add(frame)
 
   const inner = new THREE.LineSegments(
     new THREE.EdgesGeometry(new THREE.PlaneGeometry(8.6, 4.8)),
-    lineMaterial(0xd9ff43, 0.08)
+    lineMaterial(0x4d6bfe, 0.08)
   )
   inner.position.z = -1.85
   group.add(inner)
@@ -919,7 +993,7 @@ function orbitScene() {
   const coreGlow = new THREE.Sprite(
     new THREE.SpriteMaterial({
       map: glowTexture(),
-      color: 0xd9ff43,
+      color: 0x4d6bfe,
       transparent: true,
       opacity: 0.16,
       blending: THREE.AdditiveBlending,
@@ -931,14 +1005,14 @@ function orbitScene() {
 
   const orbits = []
   const defs = [
-    { r: 1.7, rx: 0.3, ry: 0, speed: 0.5, color: LIME },
-    { r: 2.3, rx: 1.1, ry: 0.5, speed: -0.36, color: EMBER },
-    { r: 2.9, rx: -0.6, ry: 0.9, speed: 0.27, color: MOSS },
+    { r: 1.7, rx: 0.3, ry: 0, speed: 0.5, color: BLUE },
+    { r: 2.3, rx: 1.1, ry: 0.5, speed: -0.36, color: ICE },
+    { r: 2.9, rx: -0.6, ry: 0.9, speed: 0.27, color: NAVY },
   ]
   defs.forEach((d, i) => {
     const orbit = new THREE.Group()
     orbit.rotation.set(d.rx, d.ry, 0)
-    const ring = ringLine(d.r, d.color, 0.23, 160)
+    const ring = ringLine(d.r, d.color, 0.28, 160)
     orbit.add(ring)
     const moon = new THREE.Sprite(
       new THREE.SpriteMaterial({
@@ -957,7 +1031,7 @@ function orbitScene() {
     orbits.push({ orbit, moon, ...d, phase: i * 2.1 })
   })
 
-  const dust = makePoints(700, 3.4, 7, 0xd9ff43, 0.055, rng)
+  const dust = makePoints(700, 3.4, 7, 0x4d6bfe, 0.055, rng)
   group.add(dust)
 
   let t = 0
@@ -992,7 +1066,7 @@ function collapseScene() {
     const sp = 0.1 + rng() * 0.25
     const phase = rng() * Math.PI * 2
     data.push({ a, phi, r, sp, phase })
-    c.setHSL(0.15 + rng() * 0.08, 0.9, 0.6 + rng() * 0.3)
+    c.setHSL(0.62 + rng() * 0.05, 0.9, 0.6 + rng() * 0.3)
     col[i * 3] = c.r
     col[i * 3 + 1] = c.g
     col[i * 3 + 2] = c.b
@@ -1008,7 +1082,7 @@ function collapseScene() {
   const core = new THREE.Mesh(
     new THREE.SphereGeometry(0.55, 48, 48),
     new THREE.MeshBasicMaterial({
-      color: 0xf2f0e6,
+      color: 0xf5f7ff,
       transparent: true,
       opacity: 0.5,
       blending: THREE.AdditiveBlending,
@@ -1019,7 +1093,7 @@ function collapseScene() {
   const glow = new THREE.Sprite(
     new THREE.SpriteMaterial({
       map: glowTexture(),
-      color: 0x8e9d3a,
+      color: 0x3f5bd9,
       transparent: true,
       opacity: 0.7,
       blending: THREE.AdditiveBlending,
@@ -1058,7 +1132,7 @@ function collapseScene() {
 /* ─────────────────────────── backdrop ───────────────────────────────── */
 
 export const SCENE_META = {
-  core: { anchor: [3.15, 0.3, 0], scale: 1.18, mobileScale: 0.48, mobileY: 2.0 },
+  core: { anchor: [4.1, 0.3, 0], scale: 1.08, mobileScale: 0.48, mobileY: 2.0 },
   donut: { anchor: [3.05, 0.75, 0], scale: 0.98, mobileScale: 0.52, mobileY: 1.5 },
   lattice: { anchor: [3.1, 0.1, 0], scale: 0.98, mobileScale: 0.52, mobileY: 1.3 },
   warp: { anchor: [2.1, 0, 0], scale: 1, mobileScale: 0.62, mobileY: 1.1 },
@@ -1119,7 +1193,7 @@ export class Backdrop {
     this.renderer.toneMappingExposure = 1.0
 
     this.scene = new THREE.Scene()
-    this.scene.fog = new THREE.FogExp2(0x080907, 0.028)
+    this.scene.fog = new THREE.FogExp2(0x0a0a0a, 0.028)
 
     this.camera = new THREE.PerspectiveCamera(
       45,
@@ -1132,8 +1206,8 @@ export class Backdrop {
     // Global starfield
     this.stars = new THREE.Group()
     const rng = mulberry32(3)
-    this.stars.add(makePoints(1500, 8, 34, 0xe9e6d6, 0.09, rng, 1))
-    const far = makePoints(900, 18, 46, 0x8e9d3a, 0.06, rng, 1)
+    this.stars.add(makePoints(1500, 8, 34, 0xe8edff, 0.09, rng, 1))
+    const far = makePoints(900, 18, 46, 0x3f5bd9, 0.06, rng, 1)
     this.stars.add(far)
     this.stars.rotation.x = 0.3
     this.scene.add(this.stars)
@@ -1150,16 +1224,47 @@ export class Backdrop {
       this.scenes.set(name, { ...built, pivot, meta })
     })
 
+    // Transition shockwave
+    this.shock = new THREE.Group()
+    this.shockA = new THREE.Mesh(
+      new THREE.RingGeometry(0.975, 1, 160),
+      new THREE.MeshBasicMaterial({
+        color: BLUE,
+        transparent: true,
+        opacity: 0,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+      })
+    )
+    this.shockB = new THREE.Mesh(
+      new THREE.RingGeometry(0.99, 1, 160),
+      new THREE.MeshBasicMaterial({
+        color: ICE,
+        transparent: true,
+        opacity: 0,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+      })
+    )
+    this.shock.add(this.shockA, this.shockB)
+    this.shock.position.z = 1.6
+    this.scene.add(this.shock)
+
     // Post processing
     this.composer = new EffectComposer(this.renderer)
     this.composer.addPass(new RenderPass(this.scene, this.camera))
     this.bloom = new UnrealBloomPass(
       new THREE.Vector2(window.innerWidth, window.innerHeight),
+      0.7,
       0.5,
-      0.42,
-      0.62
+      0.45
     )
     this.composer.addPass(this.bloom)
+    this.chroma = new ShaderPass(ChromaShader)
+    this.chroma.uniforms.uAmount.value = 0.0018
+    this.composer.addPass(this.chroma)
     this.composer.addPass(new OutputPass())
     this.composer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5))
 
@@ -1252,18 +1357,43 @@ export class Backdrop {
         x: s,
         y: s,
         z: s,
-        duration: 1.15,
+        duration: this.reduced ? 0.01 : 1.15,
         ease: 'expo.out',
       })
     }
     if (next.enter) next.enter()
 
+    // shockwave originating at the new object
+    if (!this.reduced) {
+      const px = next.pivot.position.x
+      const py = next.pivot.position.y
+      this.shock.position.set(px, py, 1.6)
+      this.shockA.scale.setScalar(0.38)
+      this.shockB.scale.setScalar(0.38)
+      this.shockA.material.opacity = 0.45
+      this.shockB.material.opacity = 0.2
+      gsap.killTweensOf([this.shockA.scale, this.shockB.scale, this.shockA.material, this.shockB.material])
+      gsap.to(this.shockA.scale, { x: 4.8, y: 4.8, duration: 1.55, ease: 'expo.out' })
+      gsap.to(this.shockB.scale, { x: 7.2, y: 7.2, duration: 1.9, delay: 0.07, ease: 'expo.out' })
+      gsap.to(this.shockA.material, { opacity: 0, duration: 1.5, ease: 'power2.in' })
+      gsap.to(this.shockB.material, { opacity: 0, duration: 1.75, ease: 'power2.in' })
+    }
+
+    // chromatic spike at the cut
+    if (this.chroma && !this.reduced) {
+      gsap.fromTo(
+        this.chroma.uniforms.uAmount,
+        { value: 0.008 },
+        { value: 0.0018, duration: 1.25, ease: 'power2.out' }
+      )
+    }
+
     gsap.killTweensOf(this.camera.position)
     if (!immediate && !this.reduced) {
       gsap.fromTo(
         this.camera.position,
-        { z: 11.2 },
-        { z: 10, duration: 1.3, ease: 'expo.out' }
+        { z: 11.9 },
+        { z: 10, duration: 1.4, ease: 'expo.out' }
       )
     }
   }

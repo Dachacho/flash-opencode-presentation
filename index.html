@@ -6,23 +6,31 @@
     <title>FLASH — DeepSeek V4.1 Flash in OpenCode</title>
     <meta
       name="description"
-      content="A minimal model dossier. DeepSeek V4.1 Flash in OpenCode: most of the work, at flash speed."
+      content="DeepSeek V4.1 Flash in OpenCode. Most of the work, at flash speed."
     />
-    <meta name="theme-color" content="#080907" />
+    <meta name="theme-color" content="#0a0a0a" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="FLASH — DeepSeek V4.1 Flash in OpenCode" />
     <meta
       property="og:description"
-      content="Most of the work. At flash speed. A cinematic dossier on DeepSeek V4.1 Flash in OpenCode."
+      content="Most of the work. At flash speed. A minimal dossier on DeepSeek V4.1 Flash in OpenCode."
     />
     <meta property="og:image" content="./docs/contact-sheet.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23080907'/%3E%3Cpath d='M20 16h26v6H28v10h16v6H28v16h-8z' fill='%23d9ff43'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 300'%3E%3Crect width='240' height='300' fill='%230a0a0a'/%3E%3Cpath d='M180 240H60V120H180V240Z' fill='%234d6bfe'/%3E%3Cpath d='M180 60H60V240H180V60ZM240 300H0V0H240V300Z' fill='%23fafafa' fill-rule='evenodd'/%3E%3C/svg%3E"
     />
   </head>
   <body>
+    <!-- brand symbols -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="oc-mark" viewBox="0 0 240 300">
+        <path d="M180 240H60V120H180V240Z" fill="#4d6bfe" />
+        <path d="M180 60H60V240H180V60ZM240 300H0V0H240V300Z" fill="currentColor" fill-rule="evenodd" />
+      </symbol>
+    </svg>
+
     <!-- ─────────────────────────── ATMOSPHERE ─────────────────────────── -->
     <div id="bg" aria-hidden="true"><canvas id="webgl"></canvas></div>
     <div class="aura aura--a" aria-hidden="true"></div>
@@ -35,25 +43,22 @@
     <!-- ───────────────────────────── LOADER ───────────────────────────── -->
     <div id="loader" class="loader" aria-hidden="true">
       <div class="loader__inner">
-        <span class="loader__label">DEEPSEEK V4.1 × OPENCODE</span>
-        <span class="loader__word">FLASH<span class="loader__star">✳</span></span>
+        <svg class="loader__mark oc-mark" aria-hidden="true"><use href="#oc-mark" /></svg>
+        <span class="loader__word">FLASH</span>
         <div class="loader__bar"><i></i></div>
-        <span class="loader__meta">A MODEL DOSSIER</span>
       </div>
     </div>
 
-    <!-- ───────────────────────────── MASTHEAD ─────────────────────────── -->
+    <!-- ───────────────────────────── TOPBAR ───────────────────────────── -->
     <header class="topbar">
       <a class="brand" href="#/0" aria-label="Back to the first slide">
-        <span class="brand__word">FLASH</span><span class="brand__star">✳</span>
+        <svg class="oc-mark" aria-hidden="true"><use href="#oc-mark" /></svg>
+        <span class="brand__word">FLASH</span>
+        <span class="brand__slash">/</span>
+        <span class="brand__sub">DEEPSEEK V4.1</span>
       </a>
-      <div class="topbar__right">
-        <span class="topbar__meta">OPENCODE / 2026</span>
-        <span class="topbar__count"><b id="slideNo">01</b><span>/ 10</span></span>
-      </div>
+      <span class="topbar__count">[<b id="slideNo">01</b><span class="sep">/</span>10]</span>
     </header>
-
-    <nav class="rail" id="rail" aria-label="Slide navigation"></nav>
 
     <!-- ───────────────────────────── SLIDES ───────────────────────────── -->
     <main class="reveal">
@@ -61,21 +66,19 @@
         <!-- 01 · HERO -->
         <section class="slide slide--hero" data-scene="core" data-label="Overture">
           <div class="slide__inner hero">
-            <div class="hero__top">
-              <span class="kicker" data-reveal><i class="dot"></i>DEEPSEEK V4.1 FLASH</span>
-              <span class="kicker kicker--muted" data-reveal>OPENCODE</span>
-            </div>
-
             <div class="hero__main">
-              <p class="hero__label" data-reveal>MODEL DOSSIER</p>
-              <h1 class="hero__title"><span data-split>FLASH</span><span class="hero__star">✳</span></h1>
-              <p class="hero__sub" data-reveal>Fast enough to be <em>the default.</em></p>
+              <h1 class="hero__title"><span data-split>FLASH</span><span class="hero__mark"></span></h1>
+              <p class="hero__sub" data-reveal>The <span class="accent">default</span> model in OpenCode.</p>
             </div>
 
             <div class="hero__foot" data-reveal>
               <button class="go" data-goto="1">
                 <span>BEGIN</span><i>→</i>
               </button>
+              <span class="hero__brand">
+                <img class="whale" src="/src/assets/deepseek-whale.svg" alt="DeepSeek" />
+                DEEPSEEK V4.1
+              </span>
             </div>
           </div>
         </section>
@@ -85,9 +88,9 @@
           <div class="slide__inner">
             <div class="content">
               <p class="eyebrow" data-reveal>
-                <span class="eyebrow__n">01</span><span>THE SIGNAL</span><span class="eyebrow__rule"></span>
+                <span class="eyebrow__n">01</span><span class="eyebrow__name">SIGNAL</span>
               </p>
-              <h2 class="h2" data-reveal>Most of the<br /><em>work.</em></h2>
+              <h2 class="h2" data-reveal>Most of the <span class="accent">work.</span></h2>
 
               <div class="mega" data-reveal>
                 <span class="mega__value"><span data-count="63.94" data-decimals="2">0</span><i>%</i></span>
@@ -96,19 +99,18 @@
 
               <div class="compare" data-reveal>
                 <div class="compare__row">
-                  <span>V4.1 Flash</span>
+                  <span>V4.1 FLASH</span>
                   <div class="compare__bar"><i style="--w: 100%"></i></div>
                   <b>178.2T</b>
                 </div>
                 <div class="compare__row">
-                  <span>Next best</span>
+                  <span>NEXT BEST</span>
                   <div class="compare__bar"><i style="--w: 38.6%"></i></div>
                   <b>68.7T</b>
                 </div>
               </div>
 
-              <p class="note" data-reveal><b>2.6×</b> the runner-up.</p>
-              <p class="source" data-reveal>Source: OpenCode Data · 28 Nov 2026</p>
+              <p class="note" data-reveal><span class="accent">2.6×</span> the runner-up</p>
             </div>
           </div>
         </section>
@@ -118,21 +120,15 @@
           <div class="slide__inner">
             <div class="content">
               <p class="eyebrow" data-reveal>
-                <span class="eyebrow__n">02</span><span>THE MACHINE</span><span class="eyebrow__rule"></span>
+                <span class="eyebrow__n">02</span><span class="eyebrow__name">MACHINE</span>
               </p>
-              <h2 class="h2" data-reveal>552B parameters.<br /><em>8B awake.</em></h2>
-
-              <p class="line" data-reveal>
-                A 552B mixture of experts.
-              </p>
+              <h2 class="h2" data-reveal>552B parameters.<br /><span class="accent">8B awake.</span></h2>
 
               <div class="specs" data-reveal>
                 <div><b>8<span>B</span></b><span>active in</span></div>
                 <div><b>16<span>B</span></b><span>active out</span></div>
                 <div><b>1<span>M</span></b><span>context</span></div>
               </div>
-
-              <p class="source" data-reveal>Source: DeepSeek V4.1 release notes</p>
             </div>
           </div>
         </section>
@@ -142,22 +138,20 @@
           <div class="slide__inner">
             <div class="content">
               <p class="eyebrow" data-reveal>
-                <span class="eyebrow__n">03</span><span>THE VELOCITY</span><span class="eyebrow__rule"></span>
+                <span class="eyebrow__n">03</span><span class="eyebrow__name">VELOCITY</span>
               </p>
-              <h2 class="h2" data-reveal>Speed you<br /><em>can feel.</em></h2>
+              <h2 class="h2" data-reveal>Speed you <span class="accent">can feel.</span></h2>
 
               <div class="mega" data-reveal>
                 <span class="mega__value"><span data-count="96.9" data-decimals="1">0</span><i>%</i></span>
-                <span class="mega__label">of input tokens<br />arrive cached</span>
+                <span class="mega__label">input tokens<br />arrive cached</span>
               </div>
 
               <div class="specs" data-reveal>
-                <div><b>¼</b><span>HBM</span></div>
-                <div><b>⅛</b><span>SSD</span></div>
+                <div><b>1/4</b><span>HBM</span></div>
+                <div><b>1/8</b><span>SSD</span></div>
                 <div><b>$0.006</b><span>per 1M cached</span></div>
               </div>
-
-              <p class="source" data-reveal>Sources: OpenCode Data · DeepSeek</p>
             </div>
           </div>
         </section>
@@ -167,9 +161,9 @@
           <div class="slide__inner">
             <div class="content">
               <p class="eyebrow" data-reveal>
-                <span class="eyebrow__n">04</span><span>THE SCORES</span><span class="eyebrow__rule"></span>
+                <span class="eyebrow__n">04</span><span class="eyebrow__name">SCORES</span>
               </p>
-              <h2 class="h2" data-reveal>Frontier.<br /><em>Flash.</em></h2>
+              <h2 class="h2" data-reveal>Frontier. <span class="accent">Flash.</span></h2>
 
               <div class="benches" data-reveal>
                 <div class="bench" style="--i: 0">
@@ -194,8 +188,7 @@
                 </div>
               </div>
 
-              <p class="note" data-reveal>Codeforces <b>3471</b> · reasoning effort 100</p>
-              <p class="source" data-reveal>Source: DeepSeek V4.1 model card</p>
+              <p class="note" data-reveal><span class="accent">CF 3471</span></p>
             </div>
           </div>
         </section>
@@ -205,26 +198,24 @@
           <div class="slide__inner grid-opencode">
             <div class="content">
               <p class="eyebrow" data-reveal>
-                <span class="eyebrow__n">05</span><span>OPENCODE</span><span class="eyebrow__rule"></span>
+                <span class="eyebrow__n">05</span><span class="eyebrow__name">OPENCODE</span>
               </p>
-              <h2 class="h2" data-reveal>Native.<br /><em>Not bolted on.</em></h2>
+              <h2 class="h2" data-reveal>Native. <span class="accent">Not bolted on.</span></h2>
 
-              <p class="line" data-reveal>One model. One harness.</p>
+              <p class="line" data-reveal>Shipped with OpenCode.</p>
 
               <div class="mini-stats" data-reveal>
                 <div><b>85.0<span>%</span></b><span>Terminal-Bench 2.1</span></div>
                 <div><b>65.5<span>%</span></b><span>DeepSWE 1.1</span></div>
                 <div><b>96.9<span>%</span></b><span>cached input</span></div>
               </div>
-
-              <p class="source" data-reveal>Source: DeepSeek model card · OpenCode data</p>
             </div>
 
             <div class="terminal-wrap" data-reveal>
               <div class="terminal" data-terminal>
                 <div class="terminal__bar">
-                  <span class="dots"><i></i><i></i><i></i></span>
-                  <span class="terminal__title">~/nebula — zsh</span>
+                  <span class="terminal__glyph">&gt;_</span>
+                  <span class="terminal__title">~/nebula</span>
                   <span class="terminal__badge">OPENCODE</span>
                 </div>
                 <div class="terminal__body">
@@ -245,7 +236,6 @@
                   <div class="term-line" data-line><span class="term-prompt">❯</span><span class="caret caret--blink"></span></div>
                 </div>
               </div>
-              <p class="terminal__note">Illustrative session · real harness results</p>
             </div>
           </div>
         </section>
@@ -255,9 +245,9 @@
           <div class="slide__inner">
             <div class="content">
               <p class="eyebrow" data-reveal>
-                <span class="eyebrow__n">06</span><span>THE RECEIPT</span><span class="eyebrow__rule"></span>
+                <span class="eyebrow__n">06</span><span class="eyebrow__name">RECEIPT</span>
               </p>
-              <h2 class="h2" data-reveal>Four cents<br /><em>a session.</em></h2>
+              <h2 class="h2" data-reveal>Four cents <span class="accent">a session.</span></h2>
 
               <div class="receipt__main" data-reveal>
                 <span class="receipt__currency">$</span>
@@ -270,9 +260,6 @@
                 <div><span>Output</span><b>$1.20<small>/1M</small></b></div>
                 <div><span>Cached</span><b>$0.006<small>/1M</small></b></div>
               </div>
-
-              <p class="note" data-reveal>4.1M tokens per session · 96.9% cached</p>
-              <p class="source" data-reveal>Source: OpenCode Data · two-month average</p>
             </div>
           </div>
         </section>
@@ -282,26 +269,24 @@
           <div class="slide__inner">
             <div class="content">
               <p class="eyebrow" data-reveal>
-                <span class="eyebrow__n">07</span><span>THE LOOP</span><span class="eyebrow__rule"></span>
+                <span class="eyebrow__n">07</span><span class="eyebrow__name">LOOP</span>
               </p>
-              <h2 class="h2" data-reveal>A million tokens<br /><em>of room.</em></h2>
+              <h2 class="h2" data-reveal>A million tokens<br /><span class="accent">of room.</span></h2>
 
               <ol class="steps" data-reveal>
                 <li class="step">
-                  <span class="step__n">01</span>
+                  <span class="step__n">[01]</span>
                   <div><b>Plan</b><p>Read the repo.</p></div>
                 </li>
                 <li class="step">
-                  <span class="step__n">02</span>
+                  <span class="step__n">[02]</span>
                   <div><b>Act</b><p>Call the tools.</p></div>
                 </li>
                 <li class="step">
-                  <span class="step__n">03</span>
+                  <span class="step__n">[03]</span>
                   <div><b>Verify</b><p>Run the suite.</p></div>
                 </li>
               </ol>
-
-              <p class="note" data-reveal>96.9% of what it reads is already cached.</p>
             </div>
           </div>
         </section>
@@ -311,9 +296,9 @@
           <div class="slide__inner">
             <div class="verdict__head">
               <p class="eyebrow" data-reveal>
-                <span class="eyebrow__n">08</span><span>THE VERDICT</span><span class="eyebrow__rule"></span>
+                <span class="eyebrow__n">08</span><span class="eyebrow__name">VERDICT</span>
               </p>
-              <h2 class="h2 h2--xl" data-reveal>Fast enough to be<br /><em>the default.</em></h2>
+              <h2 class="h2 h2--xl" data-reveal>Fast enough to be<br /><span class="accent">the default.</span></h2>
             </div>
 
             <div class="metrics" data-reveal>
@@ -323,7 +308,7 @@
             </div>
 
             <p class="verdict__line" data-reveal>
-              Not the biggest. <em>Just the one doing the work.</em>
+              Not the biggest. <span class="accent">Just the one doing the work.</span>
             </p>
           </div>
         </section>
@@ -331,10 +316,8 @@
         <!-- 10 · END -->
         <section class="slide slide--end" data-scene="collapse" data-label="Begin">
           <div class="slide__inner end">
-            <p class="eyebrow eyebrow--center" data-reveal>
-              <span class="eyebrow__n">END</span><span>OPENCODE</span><span class="eyebrow__rule"></span>
-            </p>
-            <h2 class="end__title" data-reveal>Go build<br /><em>something loud.</em></h2>
+            <img class="end__whale" src="/src/assets/deepseek-whale.svg" alt="DeepSeek" data-reveal />
+            <h2 class="end__title" data-reveal>Go build<br /><span class="accent">something loud.</span></h2>
 
             <button class="copycmd" data-copy="opencode" data-reveal>
               <span class="copycmd__prompt">❯</span>
@@ -343,17 +326,6 @@
             </button>
 
             <p class="end__meta" data-reveal>DEEPSEEK V4.1 FLASH × OPENCODE</p>
-
-            <div class="end__foot" data-reveal>
-              <p class="source source--center">
-                Data: OpenCode Data (28 Nov 2026) · DeepSeek V4.1 release notes &amp; model card.
-                Vendor-reported benchmarks, reasoning effort 100. Prices USD per 1M tokens.
-              </p>
-              <button class="replay" data-goto="0">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg>
-                REPLAY
-              </button>
-            </div>
           </div>
         </section>
       </div>
@@ -361,14 +333,9 @@
 
     <!-- ───────────────────────────── HUD ───────────────────────────── -->
     <div class="hud">
-      <span class="hud__label">DEEPSEEK V4.1 FLASH × OPENCODE</span>
       <div class="hud__nav">
-        <button class="navbtn" id="prevBtn" aria-label="Previous slide">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-        </button>
-        <button class="navbtn" id="nextBtn" aria-label="Next slide">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-        </button>
+        <button class="navbtn" id="prevBtn" aria-label="Previous slide">←</button>
+        <button class="navbtn" id="nextBtn" aria-label="Next slide">→</button>
       </div>
     </div>
 
@@ -377,14 +344,13 @@
 
     <div id="help" class="help" aria-hidden="true">
       <div class="help__card">
-        <div class="help__head"><span>CONTROLS</span><button id="helpClose" aria-label="Close">✕</button></div>
+        <div class="help__head"><span>KEYS</span><button id="helpClose" aria-label="Close">✕</button></div>
         <div class="help__row"><span>Next / previous</span><kbd>→</kbd><kbd>←</kbd><kbd>space</kbd></div>
         <div class="help__row"><span>Slide overview</span><kbd>O</kbd></div>
         <div class="help__row"><span>Fullscreen</span><kbd>F</kbd></div>
         <div class="help__row"><span>3D motion</span><kbd>3</kbd></div>
         <div class="help__row"><span>Replay</span><kbd>R</kbd></div>
         <div class="help__row"><span>This panel</span><kbd>?</kbd></div>
-        <p class="help__foot">Built with reveal.js + three.js. Data from OpenCode and DeepSeek.</p>
       </div>
     </div>
 

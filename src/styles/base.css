@@ -1,28 +1,35 @@
 /* ═══════════════════════════════════════════════════════════════════════
-   FLASH — editorial system
-   Obsidian · bone · acid lime · ember
+   FLASH — OpenCode product language
+   Black · white · DeepSeek blue
    ═══════════════════════════════════════════════════════════════════════ */
 
+@font-face {
+  font-family: 'OpenCode Mono';
+  src: url('../assets/openmono.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
-  --bg: #080907;
-  --bg-2: #0b0c09;
-  --ink: #f2f0e6;
-  --muted: #969888;
-  --dim: #5d6053;
-  --line: rgba(242, 240, 230, 0.15);
-  --line-soft: rgba(242, 240, 230, 0.07);
+  --bg: #0a0a0a;
+  --bg-2: #101010;
+  --ink: #fafafa;
+  --muted: #8b8b8b;
+  --dim: #5c5c5c;
+  --line: rgba(255, 255, 255, 0.14);
+  --line-soft: rgba(255, 255, 255, 0.07);
 
-  --lime: #d9ff43;
-  --lime-soft: rgba(217, 255, 67, 0.14);
-  --ember: #ff5c35;
-  --olive: #6c7a32;
+  /* DeepSeek blue */
+  --blue: #4d6bfe;
+  --blue-light: #8fa4ff;
+  --blue-soft: rgba(77, 107, 254, 0.14);
+  --ice: #c7d4ff;
 
-  --sans: 'Instrument Sans Variable', 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
-  --mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --sans: 'Inter Variable', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --mono: 'OpenCode Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-o: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 *,
@@ -44,8 +51,8 @@ html {
 body {
   overflow: hidden;
   background:
-    radial-gradient(1100px 760px at 82% 6%, rgba(217, 255, 67, 0.05), transparent 62%),
-    radial-gradient(900px 700px at 6% 96%, rgba(255, 92, 53, 0.035), transparent 62%),
+    radial-gradient(1000px 760px at 82% 8%, rgba(77, 107, 254, 0.1), transparent 62%),
+    radial-gradient(900px 700px at 6% 96%, rgba(77, 107, 254, 0.05), transparent 62%),
     var(--bg);
   color: var(--ink);
   font-family: var(--sans);
@@ -56,8 +63,8 @@ body {
 }
 
 ::selection {
-  background: var(--lime);
-  color: var(--bg);
+  background: var(--blue);
+  color: #fff;
 }
 
 button {
@@ -74,7 +81,7 @@ a {
 }
 
 :focus-visible {
-  outline: 1px solid var(--lime);
+  outline: 1px solid var(--blue-light);
   outline-offset: 4px;
 }
 
@@ -98,16 +105,16 @@ a {
   z-index: 0;
   pointer-events: none;
   border-radius: 50%;
-  filter: blur(110px);
+  filter: blur(120px);
   will-change: transform;
 }
 
 .aura--a {
-  width: 52vw;
-  height: 52vw;
-  right: -14vw;
-  top: -16vw;
-  background: radial-gradient(circle, rgba(217, 255, 67, 0.16), transparent 64%);
+  width: 54vw;
+  height: 54vw;
+  right: -16vw;
+  top: -18vw;
+  background: radial-gradient(circle, rgba(77, 107, 254, 0.25), transparent 64%);
   opacity: 0.5;
   animation: drift-a 26s ease-in-out infinite alternate;
 }
@@ -115,9 +122,9 @@ a {
 .aura--b {
   width: 42vw;
   height: 42vw;
-  left: -12vw;
-  bottom: -18vw;
-  background: radial-gradient(circle, rgba(255, 92, 53, 0.12), transparent 66%);
+  left: -14vw;
+  bottom: -20vw;
+  background: radial-gradient(circle, rgba(77, 107, 254, 0.12), transparent 66%);
   opacity: 0.45;
   animation: drift-b 30s ease-in-out infinite alternate;
 }
@@ -137,7 +144,7 @@ a {
   inset: -40%;
   z-index: 50;
   pointer-events: none;
-  opacity: 0.045;
+  opacity: 0.04;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E");
   animation: grain 8s steps(8) infinite;
   will-change: transform;
@@ -160,8 +167,8 @@ a {
   z-index: 45;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 78% 74% at 50% 48%, transparent 42%, rgba(4, 5, 3, 0.62) 100%),
-    linear-gradient(to bottom, rgba(4, 5, 3, 0.5), transparent 16%, transparent 84%, rgba(4, 5, 3, 0.55));
+    radial-gradient(ellipse 78% 74% at 50% 48%, transparent 44%, rgba(3, 4, 8, 0.66) 100%),
+    linear-gradient(to bottom, rgba(3, 4, 8, 0.55), transparent 16%, transparent 84%, rgba(3, 4, 8, 0.6));
 }
 
 #spotlight {
@@ -172,9 +179,9 @@ a {
   opacity: 0;
   transition: opacity 0.8s ease;
   background: radial-gradient(
-    560px circle at var(--mx, 50%) var(--my, 40%),
-    rgba(217, 255, 67, 0.055),
-    rgba(217, 255, 67, 0.018) 38%,
+    540px circle at var(--mx, 50%) var(--my, 40%),
+    rgba(77, 107, 254, 0.09),
+    rgba(77, 107, 254, 0.025) 38%,
     transparent 70%
   );
 }
@@ -204,8 +211,8 @@ body.has-cursor #cursor {
   height: 6px;
   margin: -3px 0 0 -3px;
   border-radius: 50%;
-  background: var(--lime);
-  box-shadow: 0 0 12px rgba(217, 255, 67, 0.55);
+  background: var(--blue-light);
+  box-shadow: 0 0 12px rgba(77, 107, 254, 0.9);
   transition: width 0.25s var(--ease), height 0.25s var(--ease), margin 0.25s var(--ease);
 }
 
@@ -217,8 +224,7 @@ body.has-cursor #cursor {
   width: 30px;
   height: 30px;
   margin: -15px 0 0 -15px;
-  border: 1px solid rgba(242, 240, 230, 0.2);
-  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
   transition: transform 0.3s var(--ease), border-color 0.3s ease;
 }
 
@@ -226,12 +232,12 @@ body.has-cursor #cursor {
   width: 4px;
   height: 4px;
   margin: -2px 0 0 -2px;
-  background: var(--ink);
+  background: #fff;
 }
 
 #cursor.is-hover::after {
   transform: scale(1.6);
-  border-color: rgba(217, 255, 67, 0.6);
+  border-color: rgba(77, 107, 254, 0.8);
 }
 
 #cursor.is-down::after {
@@ -242,31 +248,53 @@ body.has-cursor #cursor {
   #cursor { display: none; }
 }
 
+/* ─────────────────────────── Brand marks ────────────────────────────── */
+
+.oc-mark {
+  display: block;
+  width: 14px;
+  height: 18px;
+  color: var(--ink);
+  flex: 0 0 auto;
+}
+
+.whale {
+  display: block;
+  width: 34px;
+  height: auto;
+  filter: drop-shadow(0 0 14px rgba(77, 107, 254, 0.5));
+}
+
 /* ─────────────────────────── Typography ─────────────────────────────── */
 
 .eyebrow {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
   margin: 0 0 26px;
   font-family: var(--mono);
-  font-size: 9px;
-  font-weight: 400;
-  letter-spacing: 0.2em;
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #a3a595;
+  color: var(--muted);
   white-space: nowrap;
 }
 
 .eyebrow__n {
-  color: var(--lime);
+  color: var(--blue-light);
 }
 
-.eyebrow__rule {
-  width: 54px;
-  height: 1px;
-  background: var(--line);
-  flex: 0 0 auto;
+.eyebrow__n::before,
+.eyebrow__n::after {
+  color: var(--dim);
+}
+
+.eyebrow__n::before { content: '['; }
+.eyebrow__n::after { content: ']'; }
+
+.eyebrow__name {
+  color: var(--muted);
 }
 
 .eyebrow--center {
@@ -275,131 +303,96 @@ body.has-cursor #cursor {
 
 .h2 {
   margin: 0;
-  font-family: var(--serif);
-  font-size: clamp(52px, 5.9vw, 94px);
-  font-weight: 400;
-  line-height: 0.93;
-  letter-spacing: -0.035em;
+  font-family: var(--sans);
+  font-size: clamp(54px, 6.1vw, 98px);
+  font-weight: 600;
+  line-height: 0.94;
+  letter-spacing: -0.05em;
   color: var(--ink);
   text-wrap: balance;
 }
 
-.h2 em,
-.h2 i {
-  font-style: italic;
-  color: var(--lime);
+.h2--xl {
+  font-size: clamp(58px, 7.4vw, 120px);
 }
 
-.h2--xl {
-  font-size: clamp(58px, 7.3vw, 118px);
+.accent {
+  color: var(--blue-light);
 }
 
 .line {
-  margin: 26px 0 0;
-  max-width: 370px;
+  margin: 24px 0 0;
+  max-width: 380px;
   font-size: clamp(14px, 1.05vw, 16px);
-  line-height: 1.6;
-  letter-spacing: -0.005em;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
   color: var(--muted);
   text-wrap: pretty;
 }
 
-.line strong {
-  color: var(--ink);
-  font-weight: 500;
-}
-
-.stat-label {
-  margin: 14px 0 0;
-  font-family: var(--mono);
-  font-size: 8.5px;
-  line-height: 1.7;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.stat-label small {
-  display: block;
-  font-size: 8px;
-  color: var(--dim);
+.line .accent {
+  color: var(--blue-light);
 }
 
 .mega {
   display: flex;
   align-items: flex-end;
   gap: 18px;
-  margin-top: clamp(18px, 3vh, 32px);
+  margin-top: clamp(18px, 3vh, 30px);
 }
 
 .mega__value {
   display: inline-flex;
   align-items: flex-start;
-  font-family: var(--serif);
-  font-size: clamp(104px, 11.6vw, 182px);
+  font-family: var(--mono);
+  font-size: clamp(92px, 11vw, 172px);
   font-weight: 400;
-  line-height: 0.76;
-  letter-spacing: -0.05em;
+  line-height: 0.78;
+  letter-spacing: -0.07em;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
 
 .mega__value i {
-  font-style: italic;
-  font-size: 0.3em;
+  font-style: normal;
+  font-size: 0.34em;
   line-height: 1;
-  margin-top: 0.14em;
+  margin-top: 0.12em;
   margin-left: 0.06em;
-  color: var(--lime);
+  color: var(--blue-light);
   letter-spacing: 0;
 }
 
 .mega__label {
-  padding-bottom: 0.45em;
-  max-width: 190px;
+  padding-bottom: 0.35em;
+  max-width: 210px;
   font-family: var(--mono);
-  font-size: 8.5px;
-  line-height: 1.75;
-  letter-spacing: 0.14em;
+  font-size: 10px;
+  line-height: 1.7;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--muted);
 }
 
 .mega__label small {
   display: block;
-  font-size: 8px;
-  letter-spacing: 0.1em;
+  margin-top: 2px;
+  font-size: 9px;
   color: var(--dim);
-}
-
-.source {
-  margin: 26px 0 0;
-  font-family: var(--mono);
-  font-size: 7.5px;
-  font-weight: 400;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-  color: #737667;
-}
-
-.source--center {
-  text-align: center;
-  margin: 0 auto;
-  max-width: 760px;
-  line-height: 1.9;
 }
 
 .note {
   margin: 22px 0 0;
   font-family: var(--mono);
-  font-size: 8.5px;
-  letter-spacing: 0.14em;
+  font-size: 10px;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--dim);
 }
 
-.note b {
-  color: var(--lime);
+.note b,
+.note .accent {
+  color: var(--blue-light);
   font-weight: 400;
 }
 
@@ -447,7 +440,7 @@ body.has-cursor #cursor {
   transform-style: flat;
 }
 
-/* the transition signature: a single hairline of light */
+/* transition signature: a hairline of DeepSeek blue */
 .sweep {
   position: fixed;
   left: 0;
@@ -456,7 +449,7 @@ body.has-cursor #cursor {
   z-index: 55;
   height: 1px;
   pointer-events: none;
-  background: linear-gradient(90deg, transparent, rgba(217, 255, 67, 0.9) 45%, transparent);
+  background: linear-gradient(90deg, transparent, rgba(143, 164, 255, 0.95) 45%, transparent);
   transform: scaleX(0);
   transform-origin: left center;
   opacity: 0;

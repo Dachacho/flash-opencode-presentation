@@ -2,10 +2,7 @@
    FLASH — deck orchestration
    ═══════════════════════════════════════════════════════════════════════ */
 
-import '@fontsource-variable/instrument-sans'
-import '@fontsource/instrument-serif/400.css'
-import '@fontsource/instrument-serif/400-italic.css'
-import '@fontsource-variable/jetbrains-mono'
+import '@fontsource-variable/inter'
 
 import 'reveal.js/reveal.css'
 import './styles/base.css'
@@ -85,24 +82,12 @@ $$('[data-reveal]').forEach((el) => {
 })
 
 gsap.set('.hero__title .ch', { opacity: 0, yPercent: 112 })
+gsap.set('.hero__mark', { opacity: 0, scale: 0.6 })
 
 /* ─────────────────────────── deck chrome ────────────────────────────── */
 
-const rail = $('#rail')
-slides.forEach((section, i) => {
-  const btn = document.createElement('button')
-  btn.className = 'rail__btn'
-  btn.dataset.goto = String(i)
-  btn.setAttribute('aria-label', `Go to slide ${i + 1}: ${section.dataset.label || ''}`)
-  btn.innerHTML = `<span class="rail__label">${String(i + 1).padStart(2, '0')} — ${
-    section.dataset.label || ''
-  }</span><i></i>`
-  rail.appendChild(btn)
-})
-
 const slideNo = $('#slideNo')
 const progressFill = $('#progressFill')
-const railBtns = $$('.rail__btn')
 
 function pad(n) {
   return String(n).padStart(2, '0')
@@ -111,7 +96,6 @@ function pad(n) {
 function updateChrome(index) {
   slideNo.textContent = pad(index + 1)
   progressFill.style.width = `${((index + 1) / total) * 100}%`
-  railBtns.forEach((b, i) => b.classList.toggle('is-active', i === index))
 }
 
 /* ─────────────────────────── motion helpers ─────────────────────────── */
@@ -121,15 +105,19 @@ function splitHero(section) {
   if (!chars.length) return
   gsap.fromTo(
     chars,
-    { yPercent: 112, opacity: 0, rotate: 2.5 },
+    { yPercent: 112, opacity: 0 },
     {
       yPercent: 0,
       opacity: 1,
-      rotate: 0,
-      duration: reduceMotion ? 0.01 : 1.4,
-      stagger: reduceMotion ? 0 : 0.065,
+      duration: reduceMotion ? 0.01 : 1.35,
+      stagger: reduceMotion ? 0 : 0.06,
       ease: 'expo.out',
     }
+  )
+  gsap.fromTo(
+    $('.hero__mark', section),
+    { opacity: 0, scale: 0.6 },
+    { opacity: 1, scale: 1, duration: reduceMotion ? 0.01 : 0.55, delay: 0.5, ease: 'back.out(2)' }
   )
 }
 
@@ -270,7 +258,8 @@ function leaveSlide(index) {
     if (el.tagName === 'H2') gsap.set(el, { clipPath: 'inset(-8% 0 102% 0)' })
   })
   if (section.classList.contains('slide--hero')) {
-    gsap.set($$('.hero__title .ch', section), { opacity: 0, yPercent: 112, rotate: 2.5 })
+    gsap.set($$('.hero__title .ch', section), { opacity: 0, yPercent: 112 })
+    gsap.set($('.hero__mark', section), { opacity: 0, scale: 0.6 })
   }
   resetSlide(section)
 }
@@ -468,12 +457,12 @@ window.addEventListener('pointerdown', () => cursor.classList.add('is-down'))
 window.addEventListener('pointerup', () => cursor.classList.remove('is-down'))
 
 document.addEventListener('pointerover', (e) => {
-  if (e.target.closest('a, button, .copycmd, .rail__btn')) {
+  if (e.target.closest('a, button, .copycmd')) {
     cursor.classList.add('is-hover')
   }
 })
 document.addEventListener('pointerout', (e) => {
-  if (e.target.closest('a, button, .copycmd, .rail__btn')) {
+  if (e.target.closest('a, button, .copycmd')) {
     cursor.classList.remove('is-hover')
   }
 })
