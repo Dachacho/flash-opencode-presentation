@@ -2,8 +2,9 @@
    FLASH — deck orchestration
    ═══════════════════════════════════════════════════════════════════════ */
 
-import '@fontsource-variable/inter'
+import '@fontsource-variable/instrument-sans'
 import '@fontsource/instrument-serif/400.css'
+import '@fontsource/instrument-serif/400-italic.css'
 import '@fontsource-variable/jetbrains-mono'
 
 import 'reveal.js/reveal.css'
@@ -49,7 +50,7 @@ const deck = new Reveal($('.reveal'), {
   minScale: 1,
   maxScale: 1,
   scrollActivationWidth: 0,
-  transition: 'fade',
+  transition: 'none',
   transitionSpeed: 'slow',
   backgroundTransition: 'none',
   viewDistance: 3,
@@ -79,8 +80,11 @@ $$('[data-split]').forEach((el) => {
 })
 
 $$('[data-reveal]').forEach((el) => {
-  gsap.set(el, { opacity: 0, y: 26, filter: 'blur(7px)' })
+  gsap.set(el, { opacity: 0, y: 22 })
+  if (el.tagName === 'H2') gsap.set(el, { clipPath: 'inset(-8% 0 102% 0)' })
 })
+
+gsap.set('.hero__title .ch', { opacity: 0, yPercent: 112 })
 
 /* ─────────────────────────── deck chrome ────────────────────────────── */
 
@@ -117,14 +121,13 @@ function splitHero(section) {
   if (!chars.length) return
   gsap.fromTo(
     chars,
-    { yPercent: 118, opacity: 0, rotate: 7, filter: 'blur(16px)' },
+    { yPercent: 112, opacity: 0, rotate: 2.5 },
     {
       yPercent: 0,
       opacity: 1,
       rotate: 0,
-      filter: 'blur(0px)',
-      duration: reduceMotion ? 0.01 : 1.45,
-      stagger: reduceMotion ? 0 : 0.075,
+      duration: reduceMotion ? 0.01 : 1.4,
+      stagger: reduceMotion ? 0 : 0.065,
       ease: 'expo.out',
     }
   )
@@ -211,23 +214,40 @@ function enterSlide(index) {
     return
   }
 
-  const reveals = $$('[data-reveal]', section)
-  gsap.killTweensOf(reveals)
+  const all = $$('[data-reveal]', section)
+  const heads = all.filter((el) => el.tagName === 'H2')
+  const reveals = all.filter((el) => el.tagName !== 'H2')
+  gsap.killTweensOf(all)
   const tl = gsap.timeline()
 
   if (reveals.length) {
     tl.fromTo(
       reveals,
-      { opacity: 0, y: 26, filter: 'blur(7px)' },
+      { opacity: 0, y: 20 },
       {
         opacity: 1,
         y: 0,
-        filter: 'blur(0px)',
-        duration: reduceMotion ? 0.01 : 0.95,
-        stagger: reduceMotion ? 0 : 0.065,
+        duration: reduceMotion ? 0.01 : 0.85,
+        stagger: reduceMotion ? 0 : 0.055,
         ease: 'power3.out',
       },
       0
+    )
+  }
+
+  if (heads.length) {
+    tl.fromTo(
+      heads,
+      { opacity: 0, y: 18, clipPath: 'inset(-8% 0 102% 0)' },
+      {
+        opacity: 1,
+        y: 0,
+        clipPath: 'inset(-8% 0 -12% 0)',
+        duration: reduceMotion ? 0.01 : 1.05,
+        stagger: reduceMotion ? 0 : 0.08,
+        ease: 'power4.out',
+      },
+      0.02
     )
   }
 
@@ -237,6 +257,7 @@ function enterSlide(index) {
 
   animateCounters(section)
   if (section.dataset.scene === 'terminal') animateTerminal(section)
+  sweep()
 }
 
 function leaveSlide(index) {
@@ -244,7 +265,27 @@ function leaveSlide(index) {
   if (!section) return
   const reveals = $$('[data-reveal]', section)
   gsap.killTweensOf(reveals)
+  reveals.forEach((el) => {
+    gsap.set(el, { opacity: 0, y: 22 })
+    if (el.tagName === 'H2') gsap.set(el, { clipPath: 'inset(-8% 0 102% 0)' })
+  })
+  if (section.classList.contains('slide--hero')) {
+    gsap.set($$('.hero__title .ch', section), { opacity: 0, yPercent: 112, rotate: 2.5 })
+  }
   resetSlide(section)
+}
+
+/* ─────────────────────────── hairline sweep ─────────────────────────── */
+
+const sweepEl = $('#sweep')
+function sweep() {
+  if (!sweepEl || reduceMotion) return
+  gsap.killTweensOf(sweepEl)
+  gsap.fromTo(
+    sweepEl,
+    { scaleX: 0, opacity: 0.7 },
+    { scaleX: 1, opacity: 0, duration: 1.15, ease: 'power3.inOut', transformOrigin: 'left center' }
+  )
 }
 
 /* ─────────────────────────── reveal wiring ──────────────────────────── */
@@ -366,6 +407,7 @@ document.addEventListener('keydown', (e) => {
   switch (e.key) {
     case '?':
       e.preventDefault()
+      e.stopImmediatePropagation()
       toggleHelp()
       break
     case 'Escape':
@@ -426,39 +468,12 @@ window.addEventListener('pointerdown', () => cursor.classList.add('is-down'))
 window.addEventListener('pointerup', () => cursor.classList.remove('is-down'))
 
 document.addEventListener('pointerover', (e) => {
-  if (e.target.closest('a, button, .vcard, .copycmd, .rail__btn')) {
+  if (e.target.closest('a, button, .copycmd, .rail__btn')) {
     cursor.classList.add('is-hover')
   }
 })
 document.addEventListener('pointerout', (e) => {
-  if (e.target.closest('a, button, .vcard, .copycmd, .rail__btn')) {
+  if (e.target.closest('a, button, .copycmd, .rail__btn')) {
     cursor.classList.remove('is-hover')
   }
 })
-
-/* ─────────────────────────── subtle card tilt ───────────────────────── */
-
-if (!reduceMotion && window.matchMedia('(hover: hover)').matches) {
-  $$('.vcard').forEach((card) => {
-    let rect = null
-    card.addEventListener('pointerenter', () => {
-      rect = card.getBoundingClientRect()
-    })
-    card.addEventListener('pointermove', (e) => {
-      if (!rect) rect = card.getBoundingClientRect()
-      const px = (e.clientX - rect.left) / rect.width - 0.5
-      const py = (e.clientY - rect.top) / rect.height - 0.5
-      gsap.to(card, {
-        rotateY: px * 4,
-        rotateX: -py * 4,
-        transformPerspective: 900,
-        duration: 0.5,
-        ease: 'power2.out',
-      })
-    })
-    card.addEventListener('pointerleave', () => {
-      rect = null
-      gsap.to(card, { rotateY: 0, rotateX: 0, duration: 0.7, ease: 'power3.out' })
-    })
-  })
-}
