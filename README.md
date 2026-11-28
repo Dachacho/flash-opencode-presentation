@@ -9,6 +9,8 @@ shockwave transitions and a 10k-poly glass core.
 
 > Most of the work. 63.94% of all tokens across OpenCode.
 
+**Live:** [dachacho.github.io/flash-opencode](https://dachacho.github.io/flash-opencode/)
+
 ![FLASH — deck overview](docs/contact-sheet.jpg)
 
 ## Stills
