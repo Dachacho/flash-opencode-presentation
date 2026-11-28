@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FLASH — DeepSeek V4.1 Flash in OpenCode</title>
+    <meta
+      name="description"
+      content="A cinematic model dossier: DeepSeek V4.1 Flash in OpenCode. Real data, 3D motion, and the case for the default."
+    />
+    <meta name="theme-color" content="#04050a" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235ef2ff'/%3E%3Cstop offset='1' stop-color='%23b57bff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2307080f'/%3E%3Cpath d='M20 16h14a16 16 0 0 1 0 32H20z' fill='none' stroke='url(%23g)' stroke-width='4'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <!-- ─────────────────────────── ATMOSPHERE ─────────────────────────── -->
+    <div id="bg" aria-hidden="true"><canvas id="webgl"></canvas></div>
+    <div class="aura aura--a" aria-hidden="true"></div>
+    <div class="aura aura--b" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="scanlines" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+    <div id="spotlight" aria-hidden="true"></div>
+    <div id="cursor" aria-hidden="true"><span></span></div>
+
+    <!-- ───────────────────────────── LOADER ───────────────────────────── -->
+    <div id="loader" class="loader" aria-hidden="true">
+      <div class="loader__inner">
+        <span class="loader__label">DEEPSEEK V4.1 FLASH</span>
+        <span class="loader__word">FLASH</span>
+        <div class="loader__bar"><i></i></div>
+        <span class="loader__meta">INITIALIZING 3D&nbsp;&nbsp;·&nbsp;&nbsp;TEN SLIDES</span>
+      </div>
+    </div>
+
+    <!-- ───────────────────────────── CHROME ───────────────────────────── -->
+    <header class="topbar">
+      <a class="brand" href="#/0" aria-label="Back to the first slide">
+        <span class="brand__mark">DS</span>
+        <span class="brand__txt">FLASH <i>×</i> OPENCODE</span>
+      </a>
+      <div class="topbar__right">
+        <span class="topbar__meta">MODEL DOSSIER · 2026</span>
+        <span class="topbar__divider"></span>
+        <span class="topbar__count"><b id="slideNo">01</b> / 10</span>
+      </div>
+    </header>
+
+    <nav class="rail" id="rail" aria-label="Slide navigation"></nav>
+
+    <!-- ───────────────────────────── SLIDES ───────────────────────────── -->
+    <main class="reveal">
+      <div class="slides">
+        <!-- ═══════════════ 01 · HERO ═══════════════ -->
+        <section class="slide slide--hero" data-scene="core" data-label="Overture">
+          <div class="slide__inner hero">
+            <div class="hero__head">
+              <span class="tag" data-reveal><i class="dot"></i>DEEPSEEK V4.1 FLASH</span>
+              <span class="tag tag--ghost" data-reveal>OPENCODE / MODEL REPORT</span>
+            </div>
+
+            <div class="hero__titlewrap">
+              <h1 class="hero__title" data-split>FLASH</h1>
+              <p class="hero__sub" data-reveal>
+                Speed was never the compromise. <em>It was the strategy.</em>
+              </p>            </div>
+
+            <div class="hero__meta" data-reveal>
+              <div><b>1M</b><span>token context</span></div>
+              <div><b>552<span>B</span></b><span>MoE parameters</span></div>
+              <div><b>8<span>B</span></b><span>active / token</span></div>
+              <div><b>$0.30</b><span>per 1M input</span></div>
+            </div>
+
+            <div class="hero__foot">
+              <button class="go" data-goto="1">
+                <span class="go__ring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+                <span>PRESS <kbd>→</kbd> TO BEGIN</span>
+              </button>
+              <span class="hero__hint">10 SLIDES · REAL DATA · WEBGL</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═══════════════ 02 · THE SIGNAL ═══════════════ -->
+        <section class="slide slide--signal" data-scene="donut" data-label="The signal">
+          <div class="slide__inner grid-signal">
+            <div class="content">
+              <p class="eyebrow" data-reveal><span class="eyebrow__line"></span>01 — THE SIGNAL</p>
+              <h2 class="h2" data-reveal>
+                One model is doing<br />
+                <span class="grad">most of the work.</span>
+              </h2>
+              <p class="lede" data-reveal>
+                Across the last two months of OpenCode, DeepSeek V4.1 Flash carried
+                <strong>63.94% of every token</strong> — and processed 2.6× the tokens of the
+                next model on the board.
+              </p>
+
+              <div class="mega" data-reveal>
+                <span class="mega__value">
+                  <span data-count="63.94" data-decimals="2">0</span><i>%</i>
+                </span>
+                <span class="mega__label">of all OpenCode tokens<br /><small>1.09 quadrillion · past two months</small></span>
+              </div>
+
+              <div class="chips" data-reveal>
+                <span class="chip"><b>1.09Q</b> tokens</span>
+                <span class="chip"><b>8.3M</b> builders</span>
+                <span class="chip"><b>265M</b> sessions</span>
+                <span class="chip chip--live"><i></i>#1 BY TOKENS</span>
+              </div>
+
+              <p class="source" data-reveal>Source: OpenCode Data · 28 Nov 2026</p>
+            </div>
+
+            <aside class="panel leaderboard" data-reveal>
+              <div class="panel__head">
+                <span>MOST-USED MODELS</span>
+                <span>TOKENS</span>
+              </div>
+              <ol class="lb">
+                <li class="lb__row lb__row--top">
+                  <span class="lb__rank">01</span>
+                  <span class="lb__name">DeepSeek V4.1 Flash</span>
+                  <span class="lb__val">178.2T</span>
+                  <i class="lb__bar" style="--w: 100%"></i>
+                </li>
+                <li class="lb__row">
+                  <span class="lb__rank">02</span>
+                  <span class="lb__name">Tencent HY4 Flash</span>
+                  <span class="lb__val">68.7T</span>
+                  <i class="lb__bar" style="--w: 38.6%"></i>
+                </li>
+                <li class="lb__row">
+                  <span class="lb__rank">03</span>
+                  <span class="lb__name">hungerg</span>
+                  <span class="lb__val">6.5T</span>
+                  <i class="lb__bar" style="--w: 3.7%"></i>
+                </li>
+                <li class="lb__row">
+                  <span class="lb__rank">04</span>
+                  <span class="lb__name">Reflection Beam 1.0</span>
+                  <span class="lb__val">4.9T</span>
+                  <i class="lb__bar" style="--w: 2.7%"></i>
+                </li>
+                <li class="lb__row">
+                  <span class="lb__rank">05</span>
+                  <span class="lb__name">Meta Muse Spark 1.3</span>
+                  <span class="lb__val">4.5T</span>
+                  <i class="lb__bar" style="--w: 2.5%"></i>
+                </li>
+              </ol>
+              <p class="panel__foot">2.6× the runner-up. The gap is the story.</p>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ═══════════════ 03 · THE MACHINE ═══════════════ -->
+        <section class="slide slide--machine" data-scene="lattice" data-label="The machine">
+          <div class="slide__inner grid-left">
+            <div class="content">
+              <p class="eyebrow" data-reveal><span class="eyebrow__line"></span>02 — THE MACHINE</p>
+              <h2 class="h2" data-reveal>
+                552B parameters.<br />
+                <span class="grad">8B awake at a time.</span>
+              </h2>
+              <p class="lede" data-reveal>
+                An asymmetric Causal Encoder–Decoder: <strong>8B active parameters read,
+                16B active parameters write.</strong> Frontier behaviour without frontier
+                compute — a smaller model casting a much larger shadow.
+              </p>
+
+              <div class="specs" data-reveal>
+                <div class="spec">
+                  <span class="spec__num">552<span>B</span></span>
+                  <span class="spec__label">total parameters<br /><small>Mixture of Experts</small></span>
+                </div>
+                <div class="spec">
+                  <span class="spec__num">8<span>B</span> / 16<span>B</span></span>
+                  <span class="spec__label">active in / out<br /><small>asymmetric decode</small></span>
+                </div>
+                <div class="spec">
+                  <span class="spec__num">1<span>M</span></span>
+                  <span class="spec__label">context tokens<br /><small>384k output</small></span>
+                </div>
+                <div class="spec">
+                  <span class="spec__num">T+<span>I</span></span>
+                  <span class="spec__label">native vision<br /><small>text + image in</small></span>
+                </div>
+              </div>
+
+              <p class="aside-note" data-reveal>
+                <span class="aside-note__mark">“</span>
+                Designed for capability, throughput, and scale — not for a bigger bill.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═══════════════ 04 · THE VELOCITY ═══════════════ -->
+        <section class="slide slide--velocity" data-scene="warp" data-label="The velocity">
+          <div class="slide__inner grid-left">
+            <div class="content">
+              <p class="eyebrow" data-reveal><span class="eyebrow__line"></span>03 — THE VELOCITY</p>
+              <h2 class="h2" data-reveal>
+                Fast is a feature<br />
+                <span class="grad">you can feel.</span>
+              </h2>
+              <p class="lede" data-reveal>
+                A KV cache squeezed to <strong>a quarter of the HBM</strong> and
+                <strong>one eighth of the SSD</strong> of its predecessor. In OpenCode,
+                96.9% of input tokens arrive already cached.
+              </p>
+
+              <div class="mega mega--tight" data-reveal>
+                <span class="mega__value">
+                  <span data-count="96.9" data-decimals="1">0</span><i>%</i>
+                </span>
+                <span class="mega__label">cache-hit input<br /><small>on OpenCode, past two months</small></span>
+              </div>
+
+              <div class="stat-row" data-reveal>
+                <div class="stat"><b>¼</b><span>HBM footprint</span></div>
+                <div class="stat"><b>⅛</b><span>SSD footprint</span></div>
+                <div class="stat"><b>$0.006</b><span>per 1M cached</span></div>
+              </div>
+
+              <p class="punch" data-reveal>
+                Every millisecond you don’t wait<br />is a turn you actually take.
+              </p>
+              <p class="source" data-reveal>Sources: OpenCode Data · DeepSeek V4.1 release notes</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═══════════════ 05 · THE SCORES ═══════════════ -->
+        <section class="slide slide--scores" data-scene="bars" data-label="The scores">
+          <div class="slide__inner grid-left">
+            <div class="content content--wide">
+              <p class="eyebrow" data-reveal><span class="eyebrow__line"></span>04 — THE SCORES</p>
+              <h2 class="h2" data-reveal>
+                Frontier numbers.<br />
+                <span class="grad">Flash economics.</span>
+              </h2>
+              <p class="lede lede--tight" data-reveal>
+                Reasoning effort 100. No asterisk on the ambition. Vendor-reported scores,
+                reproduced across agent harnesses.
+              </p>
+
+              <div class="benches" data-reveal>
+                <div class="bench" style="--i: 0">
+                  <div class="bench__head"><span>GPQA Diamond</span><b>90.9</b></div>
+                  <div class="bench__track"><i style="--w: 90.9%"></i></div>
+                </div>
+                <div class="bench" style="--i: 1">
+                  <div class="bench__head"><span>Terminal-Bench 2.1</span><b>90.6</b></div>
+                  <div class="bench__track"><i style="--w: 90.6%"></i></div>
+                </div>
+                <div class="bench" style="--i: 2">
+                  <div class="bench__head"><span>CyberGym</span><b>88.1</b></div>
+                  <div class="bench__track"><i style="--w: 88.1%"></i></div>
+                </div>
+                <div class="bench" style="--i: 3">
+                  <div class="bench__head"><span>DeepSWE 1.1</span><b>74.2</b></div>
+                  <div class="bench__track"><i style="--w: 74.2%"></i></div>
+                </div>
+                <div class="bench" style="--i: 4">
+                  <div class="bench__head"><span>MathArena Apex</span><b>65.6</b></div>
+                  <div class="bench__track"><i style="--w: 65.6%"></i></div>
+                </div>
+                <div class="bench" style="--i: 5">
+                  <div class="bench__head"><span>NL2Repo</span><b>64.0</b></div>
+                  <div class="bench__track"><i style="--w: 64%"></i></div>
+                </div>
+              </div>
+
+              <div class="callout" data-reveal>
+                <span class="callout__k">Codeforces</span>
+                <b>3471</b>
+                <span class="callout__t">rated · reasoning effort 100</span>
+              </div>
+              <p class="source" data-reveal>Source: DeepSeek V4.1 Flash model card · DeepSeek Harness minimal mode</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═══════════════ 06 · INSIDE OPENCODE ═══════════════ -->
+        <section class="slide slide--opencode" data-scene="terminal" data-label="Inside OpenCode">
+          <div class="slide__inner grid-opencode">
+            <div class="content">
+              <p class="eyebrow" data-reveal><span class="eyebrow__line"></span>05 — INSIDE OPENCODE</p>
+              <h2 class="h2" data-reveal>
+                Native.<br />
+                <span class="grad">Not bolted on.</span>
+              </h2>
+              <p class="lede lede--tight" data-reveal>
+                DeepSeek and OpenCode shipped support together. The harness numbers hold
+                where it counts: real terminals, real repositories, real tool calls.
+              </p>
+
+              <div class="mini-stats" data-reveal>
+                <div class="mini"><b>85.0<span>%</span></b><span>Terminal-Bench 2.1<br /><small>OpenCode harness</small></span></div>
+                <div class="mini"><b>65.5<span>%</span></b><span>DeepSWE 1.1<br /><small>OpenCode harness</small></span></div>
+                <div class="mini"><b>96.9<span>%</span></b><span>cached input<br /><small>production traffic</small></span></div>
+              </div>
+
+              <p class="punch punch--sm" data-reveal>One model. One harness. No translation layer.</p>
+              <p class="source" data-reveal>Source: DeepSeek V4.1 model card · OpenCode usage data</p>
+            </div>
+
+            <div class="terminal-wrap" data-reveal>
+              <div class="terminal" data-terminal>
+                <div class="terminal__bar">
+                  <span class="dots"><i></i><i></i><i></i></span>
+                  <span class="terminal__title">~/projects/nebula — zsh</span>
+                  <span class="terminal__badge">OPENCODE</span>
+                </div>
+                <div class="terminal__body">
+                  <div class="term-line" data-line>
+                    <span class="term-prompt">❯</span>
+                    <span class="term-cmd" data-type="opencode"></span><span class="caret"></span>
+                  </div>
+                  <div class="term-line term-dim" data-line>&nbsp;&nbsp;opencode v2.4.0&nbsp;&nbsp;·&nbsp;&nbsp;session nebula-01</div>
+                  <div class="term-line" data-line>
+                    <span class="term-muted">model</span>
+                    <span class="term-model">deepseek-v4.1-flash</span>
+                    <span class="term-ok">✓ ready</span>
+                  </div>
+                  <div class="term-line term-gap" data-line></div>
+                  <div class="term-line term-user" data-line>◉ build a 3D hero. keep it under 60fps.</div>
+                  <div class="term-line term-gap" data-line></div>
+                  <div class="term-line" data-line><span class="term-tool">● read</span><span class="term-path">src/App.jsx</span><span class="term-meta">1.2k lines</span></div>
+                  <div class="term-line" data-line><span class="term-tool">● read</span><span class="term-path">src/scene/hero.js</span><span class="term-meta">—</span></div>
+                  <div class="term-line" data-line><span class="term-tool">● edit</span><span class="term-path">src/scene/hero.js</span><span class="term-add">+128</span><span class="term-del">−24</span></div>
+                  <div class="term-line" data-line><span class="term-tool">● bash</span><span class="term-path">npm run build</span><span class="term-ok">1.9s ✓</span></div>
+                  <div class="term-line term-gap" data-line></div>
+                  <div class="term-line term-done" data-line><span class="term-check">✓</span> done<span class="term-muted">&nbsp;&nbsp;3 files changed · 0 errors</span></div>
+                  <div class="term-line" data-line><span class="term-prompt">❯</span><span class="caret caret--blink"></span></div>
+                </div>
+              </div>
+              <p class="terminal__note">Illustrative session · real harness results above</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═══════════════ 07 · THE RECEIPT ═══════════════ -->
+        <section class="slide slide--receipt" data-scene="stack" data-label="The receipt">
+          <div class="slide__inner grid-signal">
+            <div class="content">
+              <p class="eyebrow" data-reveal><span class="eyebrow__line"></span>06 — THE RECEIPT</p>
+              <h2 class="h2" data-reveal>
+                Four cents<br />
+                <span class="grad">buys a whole session.</span>
+              </h2>
+              <p class="lede" data-reveal>
+                The average OpenCode session with V4.1 Flash moves <strong>4.1 million tokens</strong>
+                for <strong>4.26 cents</strong>. At $0.30 in / $1.20 out per million — and
+                $0.006 for every cached million.
+              </p>
+
+              <div class="receipt" data-reveal>
+                <div class="receipt__main">
+                  <span class="receipt__currency">$</span>
+                  <span class="receipt__value"><span data-count="0.0426" data-decimals="4">0</span></span>
+                  <span class="receipt__unit">/ SESSION</span>
+                </div>
+                <div class="receipt__rows">
+                  <div><span>Input</span><b>$0.30</b><small>/ 1M</small></div>
+                  <div><span>Output</span><b>$1.20</b><small>/ 1M</small></div>
+                  <div><span>Cached</span><b>$0.006</b><small>/ 1M</small></div>
+                </div>
+              </div>
+
+              <p class="aside-note aside-note--sm" data-reveal>
+                <span class="aside-note__mark">↓</span>
+                Off-peak rates are 50% of peak. Put the heavy lifting on the night shift.
+              </p>
+              <p class="source" data-reveal>Source: OpenCode Data · 2-month cost and session averages</p>
+            </div>
+
+            <aside class="panel panel--receipt" data-reveal>
+              <div class="panel__head"><span>SESSION ECONOMICS</span><span>AVG</span></div>
+              <div class="kv"><span>Tokens / session</span><b>4.1M</b></div>
+              <div class="kv"><span>Cost / session</span><b>$0.0426</b></div>
+              <div class="kv"><span>Cached input</span><b>96.9%</b></div>
+              <div class="kv"><span>Weekly retention</span><b>84.9%</b></div>
+              <div class="kv"><span>Total OpenCode spend</span><b>$11.3M</b></div>
+              <p class="panel__foot">One quadrillion tokens. Eleven million dollars.</p>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ═══════════════ 08 · THE LOOP ═══════════════ -->
+        <section class="slide slide--loop" data-scene="graph" data-label="The loop">
+          <div class="slide__inner grid-left">
+            <div class="content">
+              <p class="eyebrow" data-reveal><span class="eyebrow__line"></span>07 — THE LOOP</p>
+              <h2 class="h2" data-reveal>
+                A million tokens<br />
+                <span class="grad">of room to think.</span>
+              </h2>
+              <p class="lede" data-reveal>
+                The repo. The failing test. The last twenty turns. V4.1 Flash keeps the whole
+                working set in context and keeps calling tools — less re-reading, more resolving.
+              </p>
+
+              <ol class="steps" data-reveal>
+                <li class="step">
+                  <span class="step__n">01</span>
+                  <div><b>Plan</b><span>Read the repo, hold the architecture, choose the smallest correct change.</span></div>
+                </li>
+                <li class="step">
+                  <span class="step__n">02</span>
+                  <div><b>Act</b><span>Call tools in parallel. Edit files. Run the command. Watch what happens.</span></div>
+                </li>
+                <li class="step">
+                  <span class="step__n">03</span>
+                  <div><b>Verify</b><span>Run the suite, read the trace, fix the regression — then ship it.</span></div>
+                </li>
+              </ol>
+
+              <p class="punch punch--sm" data-reveal>
+                96.9% of what it reads is already in cache.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═══════════════ 09 · THE VERDICT ═══════════════ -->
+        <section class="slide slide--verdict" data-scene="orbit" data-label="The verdict">
+          <div class="slide__inner">
+            <div class="verdict__head">
+              <p class="eyebrow" data-reveal><span class="eyebrow__line"></span>08 — THE VERDICT</p>
+              <h2 class="h2 h2--xl" data-reveal>
+                Fast enough to be <span class="serif grad">the default.</span>
+              </h2>
+            </div>
+
+            <div class="verdict__grid" data-reveal>
+              <article class="vcard">
+                <span class="vcard__idx">01</span>
+                <h3>Speed</h3>
+                <p>8B active parameters. A quarter-size cache. 96.9% of input already warm.</p>
+                <span class="vcard__metric">the wait disappears</span>
+              </article>
+              <article class="vcard vcard--feature">
+                <span class="vcard__idx">02</span>
+                <h3>Substance</h3>
+                <p>90.6 on Terminal-Bench 2.1. 74.2 on DeepSWE. 3471 on Codeforces.</p>
+                <span class="vcard__metric">frontier, not fast-food</span>
+              </article>
+              <article class="vcard">
+                <span class="vcard__idx">03</span>
+                <h3>Economics</h3>
+                <p>Thirty cents in. A dollar twenty out. Four cents for a full session.</p>
+                <span class="vcard__metric">scale without the invoice</span>
+              </article>
+            </div>
+
+            <div class="verdict__foot" data-reveal>
+              <p class="verdict__line">
+                Not the biggest model in the room. <em>Just the one doing the work.</em>
+              </p>
+              <span class="verdict__stamp">RANK 01 · 63.94% OF TOKENS</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═══════════════ 10 · END ═══════════════ -->
+        <section class="slide slide--end" data-scene="collapse" data-label="Begin">
+          <div class="slide__inner end">
+            <p class="eyebrow eyebrow--center" data-reveal><span class="eyebrow__line"></span>END OF DOSSIER<span class="eyebrow__line"></span></p>
+            <h2 class="end__title" data-reveal>
+              Now go build<br />
+              <span class="serif grad">something loud.</span>
+            </h2>
+            <p class="end__sub" data-reveal>
+              The fastest frontier model in OpenCode is already installed.<br />
+              It’s waiting for a prompt.
+            </p>
+
+            <button class="copycmd" data-copy="opencode" data-reveal>
+              <span class="copycmd__prompt">❯</span>
+              <code>opencode</code>
+              <span class="copycmd__hint" data-copy-hint>CLICK TO COPY</span>
+            </button>
+
+            <div class="end__meta" data-reveal>
+              <span>DEEPSEEK V4.1 FLASH</span>
+              <span>·</span>
+              <span>OPENCODE</span>
+              <span>·</span>
+              <span>REVEAL.JS + THREE.JS</span>
+            </div>
+
+            <div class="end__foot" data-reveal>
+              <p class="source source--center">
+                Data: OpenCode Data (28 Nov 2026) · DeepSeek V4.1 Flash release notes &amp; model card.
+                Vendor-reported benchmarks, reasoning effort 100. Prices USD per 1M tokens.
+              </p>
+              <button class="replay" data-goto="0">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg>
+                REPLAY
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- ───────────────────────────── HUD ───────────────────────────── -->
+    <div class="hud">
+      <div class="hud__left">
+        <span class="hud__pill"><i class="hud__dot"></i>LIVE 3D</span>
+        <span class="hud__hint">← → NAVIGATE&nbsp;&nbsp;·&nbsp;&nbsp;O OVERVIEW&nbsp;&nbsp;·&nbsp;&nbsp;? HELP</span>
+      </div>
+      <div class="hud__right">
+        <button class="navbtn" id="prevBtn" aria-label="Previous slide">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <button class="navbtn" id="nextBtn" aria-label="Next slide">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="progress"><i id="progressFill"></i></div>
+    <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+    <div id="help" class="help" aria-hidden="true">
+      <div class="help__card">
+        <div class="help__head"><span>CONTROLS</span><button id="helpClose" aria-label="Close">✕</button></div>
+        <div class="help__row"><span>Next / previous</span><kbd>→</kbd><kbd>←</kbd><kbd>space</kbd></div>
+        <div class="help__row"><span>Slide overview</span><kbd>O</kbd></div>
+        <div class="help__row"><span>Fullscreen</span><kbd>F</kbd></div>
+        <div class="help__row"><span>Toggle 3D motion</span><kbd>M</kbd></div>
+        <div class="help__row"><span>This panel</span><kbd>?</kbd></div>
+        <p class="help__foot">Built with reveal.js + three.js. All data from public OpenCode and DeepSeek sources.</p>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
