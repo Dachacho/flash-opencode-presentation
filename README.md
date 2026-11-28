@@ -6,6 +6,16 @@ GSAP choreography, and data sourced from OpenCode and DeepSeek.
 
 > One model. Most of the work. 63.94% of all tokens across OpenCode.
 
+![FLASH — deck overview](docs/contact-sheet.jpg)
+
+## Stills
+
+| 01 — Overture | 02 — The signal |
+| --- | --- |
+| ![Overture](docs/preview-hero.jpg) | ![The signal](docs/preview-signal.jpg) |
+| **09 — The verdict** | **05 — The scores** |
+| ![The verdict](docs/preview-verdict.jpg) | ![The scores](docs/preview-scores.jpg) |
+
 ---
 
 ## Run it
@@ -22,6 +32,16 @@ npm run build
 npm run preview
 ```
 
+Capture the ten slides with Playwright (opens Chromium with a real GPU):
+
+```bash
+npm run dev            # keep this running
+npm run shot           # -> screenshots/slide-01.png ... slide-10.png
+
+URL=http://127.0.0.1:5199/ WIDTH=1440 HEIGHT=900 npm run shot
+HEADLESS=1 npm run shot   # software rendering; slow but CI-friendly
+```
+
 ## Controls
 
 | Key / action | Effect |
@@ -29,7 +49,7 @@ npm run preview
 | `→` `←` `space` | Navigate |
 | `O` | Overview |
 | `F` | Fullscreen |
-| `M` | Pause / resume 3D motion |
+| `3` | Pause / resume 3D motion |
 | `?` | Controls overlay |
 | `R` | Replay from the top |
 | `Esc` | Close overlay |
