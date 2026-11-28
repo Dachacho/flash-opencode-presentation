@@ -1,8 +1,10 @@
 # FLASH — a model dossier
 
-A cinematic, 3D presentation about **DeepSeek V4.1 Flash in OpenCode**.
-Built with **reveal.js + three.js**, real post-processing bloom, custom GLSL,
-GSAP choreography, and data sourced from OpenCode and DeepSeek.
+A minimal editorial dossier on **DeepSeek V4.1 Flash in OpenCode**.
+Obsidian, bone and a single acid accent. Instrument Serif for the voice,
+Instrument Sans for the text, JetBrains Mono for the labels.
+Built with **reveal.js + three.js**, real bloom, procedural GLSL and
+GSAP choreography — every scene generated in the browser.
 
 > One model. Most of the work. 63.94% of all tokens across OpenCode.
 
@@ -15,6 +17,31 @@ GSAP choreography, and data sourced from OpenCode and DeepSeek.
 | ![Overture](docs/preview-hero.jpg) | ![The signal](docs/preview-signal.jpg) |
 | **09 — The verdict** | **05 — The scores** |
 | ![The verdict](docs/preview-verdict.jpg) | ![The scores](docs/preview-scores.jpg) |
+
+---
+
+## Design
+
+**Obsidian, bone, acid.** One warm near-black, one off-white, one electric
+accent, and a small ember warning for contrast. No glass, no gradients, no
+rounded cards — hairline rules and negative space do the work.
+
+| Token | Hex | Use |
+| --- | --- | --- |
+| Obsidian | `#080907` | Ground |
+| Bone | `#F2F0E6` | Type |
+| Acid | `#D9FF43` | Accent, italic emphasis |
+| Ember | `#FF5C35` | Secondary glints, the occasional warning |
+
+**Type:** `Instrument Serif` for display and italic emphasis,
+`Instrument Sans` for body and UI, `JetBrains Mono` for metadata.
+Display is deliberately large; the supporting copy is deliberately short.
+
+Palette references: the *Dark Editorial* study
+([chrislemke/website_designs](https://github.com/chrislemke/website_designs/blob/main/designs/Dark_Editorial.md))
+for near-black layering, serif display and hairline logic; Gradiently's
+[dark palette guide](https://gradiently.design/guide/dark-color-palettes)
+for contrast discipline. The acid lime is the single editorial risk.
 
 ---
 
@@ -60,14 +87,14 @@ Click the `opencode` command on the final slide to copy it.
 
 | # | Chapter | 3D scene |
 | --- | --- | --- |
-| 01 | Overture — FLASH | Displaced iridescent core |
-| 02 | The signal — 63.94% of tokens | 64% gauge ring |
+| 01 | Overture — FLASH | Dark glass core, lime rim |
+| 02 | The signal — 63.94% | 64% gauge ring |
 | 03 | The machine — 552B / 8B active | MoE expert lattice |
 | 04 | The velocity — 96.9% cache hits | Warp-field |
-| 05 | The scores — frontier benchmarks | 3D data towers |
+| 05 | The scores | 3D data towers |
 | 06 | Inside OpenCode — native harness | Terminal rain |
 | 07 | The receipt — $0.0426 / session | Glass ledger stack |
-| 08 | The loop — 1M tokens of context | Agent node graph |
+| 08 | The loop — 1M context | Agent node graph |
 | 09 | The verdict | Orbital system |
 | 10 | Begin — go build | Particle collapse |
 
@@ -89,6 +116,10 @@ scripts/
 
 ### WebGL notes
 
+The 3D palette is locked to the same four colours: a dark olive glass shell
+with a bone core in the hero, lime gauge arcs, bone warp streaks, ember
+glints and lime data bars.
+
 - A single `WebGLRenderer` + `EffectComposer` (RenderPass → UnrealBloom → OutputPass)
   stays mounted behind the deck.
 - Each slide owns a scene graph. On navigation the old scene scales out while the
@@ -96,7 +127,7 @@ scripts/
 - All geometry, shaders and point fields are procedural. No textures, no models,
   no network requests at runtime.
 - Pointer parallax moves the camera; the scenes themselves keep their own clocks.
-- `prefers-reduced-motion` is respected. `M` pauses the 3D loop for battery life.
+- `prefers-reduced-motion` is respected. `3` pauses the 3D loop for battery life.
 
 ## Data & sources
 
