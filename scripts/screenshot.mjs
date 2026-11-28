@@ -1,7 +1,7 @@
 import { chromium } from 'playwright'
 import { mkdirSync } from 'node:fs'
 
-const BASE = process.env.URL || 'http://127.0.0.1:5199/'
+const BASE = process.env.URL || 'http://127.0.0.1:5173/'
 const OUT = process.env.OUT || 'screenshots'
 const WIDTH = Number(process.env.WIDTH || 1600)
 const HEIGHT = Number(process.env.HEIGHT || 900)

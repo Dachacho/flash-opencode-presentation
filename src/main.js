@@ -55,6 +55,7 @@ const deck = new Reveal($('.reveal'), {
   viewDistance: 3,
   keyboard: true,
   overview: true,
+  help: false,
   touch: true,
   shuffle: false,
 })
@@ -375,8 +376,8 @@ document.addEventListener('keydown', (e) => {
       if (document.fullscreenElement) document.exitFullscreen()
       else document.documentElement.requestFullscreen?.()
       break
-    case 'm':
-    case 'M': {
+    case '3': {
+      e.stopImmediatePropagation()
       const on = backdrop.toggle()
       toast(on ? '3D motion resumed' : '3D motion paused')
       break
@@ -388,7 +389,7 @@ document.addEventListener('keydown', (e) => {
     default:
       break
   }
-})
+}, true)
 
 /* ─────────────────────────── pointer atmosphere ─────────────────────── */
 
